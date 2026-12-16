@@ -119,6 +119,23 @@
     .wrap{padding-top:56px}
   }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4657067294572855');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4657067294572855&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <main class="wrap">
@@ -181,5 +198,27 @@
     </a>
   </div>
 </div>
+<script>
+// Track every tap on a download button, then continue to the store.
+(function () {
+  var os = document.documentElement.className.replace("os-", "") || "other";
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.btn") : null;
+    if (!a || !a.href) return;
+    var store = /apps\.apple\.com/.test(a.href) ? "app_store" : "google_play";
+    try {
+      if (window.fbq) {
+        fbq("track", "Lead", { content_name: "App download click", content_category: store, os: os });
+        fbq("trackCustom", "DownloadClick", { store: store, os: os });
+      }
+    } catch (err) {}
+    // give the pixel a moment to send, then open the store
+    e.preventDefault();
+    var url = a.href, done = false;
+    function go() { if (done) return; done = true; window.location.href = url; }
+    setTimeout(go, 350);
+  }, true);
+})();
+</script>
 </body>
 </html>
